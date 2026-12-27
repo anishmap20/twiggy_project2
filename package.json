@@ -1,0 +1,24 @@
+{
+  "name": "twiggy-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy food delivery commerce API, remote Streamable HTTP MCP server, and Genie AI web agent",
+  "workspaces": [
+    "packages/shared",
+    "packages/api",
+    "packages/mcp",
+    "packages/web"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@twiggy/shared && npm run build --workspace=@twiggy/api && npm run build --workspace=@twiggy/mcp && npm run build --workspace=@twiggy/web",
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm run dev --workspace=@twiggy/api",
+    "dev:mcp": "npm run dev --workspace=@twiggy/mcp",
+    "dev:web": "npm run dev --workspace=@twiggy/web",
+    "seed": "npm run seed --workspace=@twiggy/api",
+    "test": "node scripts/test-e2e.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
